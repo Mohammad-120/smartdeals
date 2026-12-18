@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://*.supabase.co; base-uri 'none'; object-src 'none'">
+<title>Smart Deals</title>
+<meta name="description" content="Smart Deals - عروض ومنتجات مختارة | Curated deals and products">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0F2F31;--ink2:#18484B;--brass:#B8893A;--mist:#F2F5F4;--card:#fff;--coral:#D4543A;--line:#D9E1DF;--tx:#17302F;--mute:#5F7573;--r:14px}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Readex Pro',system-ui,'Segoe UI',Tahoma,sans-serif;background:var(--mist);color:var(--tx);line-height:1.7}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.wrap{max-width:1180px;margin:auto;padding:0 18px}
+header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.logo{font-weight:700;font-size:1.25rem;display:flex;align-items:center;gap:9px;margin-inline-end:auto}
+.mark{width:26px;height:26px;background:var(--brass);clip-path:polygon(0 0,70% 0,100% 50%,70% 100%,0 100%);display:inline-block}
+nav a{opacity:.85;padding:6px 4px}nav a:hover{opacity:1}
+nav{display:flex;gap:14px}
+.btn{border:0;border-radius:10px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--brass);color:#fff;display:inline-block;text-align:center}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;border:1.5px solid currentColor}
+.btn.sm{padding:6px 12px;font-size:.85rem}
+.btn[aria-disabled=true]{background:var(--line);color:var(--mute);pointer-events:none}
+.hero{background:var(--ink);color:#fff;padding:54px 0 64px}
+.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.15;font-weight:700;max-width:14ch}
+.hero p{margin:14px 0 26px;color:#C6D6D4;max-width:52ch;font-weight:300}
+.search{display:flex;background:#fff;border-radius:12px;max-width:560px;padding:5px}
+.search input{flex:1;border:0;background:none;padding:10px 14px;color:var(--tx);min-width:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:22px 0 6px}
+.chip{white-space:nowrap;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:6px 16px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+h2{font-size:1.5rem;margin:30px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.pic{aspect-ratio:4/3;background:linear-gradient(135deg,#DDE8E6,#C3D6D3);display:grid;place-items:center;font-size:3.4rem;position:relative}
+.pic img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.tag{position:absolute;top:10px;inset-inline-start:10px;background:var(--coral);color:#fff;font-weight:700;font-size:.8rem;padding:3px 12px 3px 16px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,8px 50%)}
+[dir=rtl] .tag{clip-path:polygon(0 0,100% 0,calc(100% - 8px) 50%,100% 100%,0 100%);padding:3px 16px 3px 12px}
+.demo{position:absolute;bottom:8px;inset-inline-end:8px;background:rgba(15,47,49,.85);color:#fff;font-size:.72rem;padding:1px 9px;border-radius:6px;z-index:1}
+.body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h3{font-size:1rem}
+.body p{font-size:.88rem;color:var(--mute);flex:1}
+.price{font-weight:700;font-size:1.2rem}
+.price s{color:var(--mute);font-weight:400;font-size:.9rem;margin-inline-start:8px}
+.deals{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:4px 18px 20px;margin-top:28px;border-top:4px solid var(--brass)}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+footer{background:var(--ink);color:#C6D6D4;margin-top:50px;padding:28px 0;font-size:.88rem}
+footer b{color:#fff}
+/* admin */
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:24px 0}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--mute)}
+label.full{grid-column:1/-1}
+input,select,textarea{border:1.5px solid var(--line);border-radius:9px;padding:9px 11px;background:#fff;width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tbl{width:100%;border-collapse:collapse;font-size:.9rem}
+.tbl td,.tbl th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+.scroll{overflow-x:auto}
+.note{background:#FFF6E3;border:1px solid #EBD39B;border-radius:10px;padding:10px 14px;font-size:.88rem;margin-top:12px}
+.toast{position:fixed;bottom:20px;inset-inline-start:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:10px;z-index:9}
+@media(max-width:600px){nav a.hide{display:none}.hero{padding:36px 0 44px}}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-3px)}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// ===== الإعدادات / CONFIG =====
+const SUPABASE_URL='';   // من Supabase: Project URL
+const SUPABASE_KEY='';   // من Supabase: anon public key
+const AMAZON_TAG='';     // معرّف الشراكة، مثل smartdeals-20
+const AMAZON_DOMAIN='com'; // com / co.uk / de / ae / sa ...
+const ADMIN_PASS='smart2026'; // للوضع المحلي فقط (بدون Supabase)
+const sb=(SUPABASE_URL&&SUPABASE_KEY&&window.supabase)?supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+const CATS=[
+{id:'electronics',e:'🎧',ar:'إلكترونيات',en:'Electronics'},
+{id:'clothing',e:'👕',ar:'ملابس',en:'Clothing'},
+{id:'perfumes',e:'🧴',ar:'عطور',en:'Perfumes'},
+{id:'home',e:'🏠',ar:'أدوات منزلية',en:'Home'},
+{id:'accessories',e:'⌚',ar:'إكسسوارات',en:'Accessories'},
+{id:'digital',e:'💾',ar:'منتجات رقمية',en:'Digital'}];
+const d=(id,cat,na,ne,da,de,price,old)=>({id,cat,nameAr:na,nameEn:ne,descAr:da,descEn:de,price,old,img:'',link:'',demo:true});
+const DEMO=[
+d('d1','electronics','سماعات لاسلكية','Wireless Headphones','سماعات بلوتوث بعزل ضوضاء.','Bluetooth headphones with noise isolation.',49,79),
+d('d2','electronics','شاحن سريع','Fast Charger','شاحن 30 واط لمعظم الهواتف.','30W charger for most phones.',19,0),
+d('d3','clothing','جاكيت شتوي','Winter Jacket','جاكيت دافئ بتصميم عصري.','Warm jacket, modern cut.',65,95),
+d('d4','clothing','قميص قطني','Cotton Shirt','قميص قطن مريح للاستخدام اليومي.','Soft cotton shirt for everyday wear.',24,0),
+d('d5','perfumes','عطر عود','Oud Perfume','عطر شرقي بنفحات خشبية.','Oriental scent with woody notes.',58,80),
+d('d6','perfumes','عطر زهري','Floral Perfume','عطر خفيف برائحة الأزهار.','Light floral fragrance.',42,0),
+d('d7','home','خلاط كهربائي','Blender','خلاط بسعة 1.5 لتر.','1.5L countertop blender.',35,50),
+d('d8','home','طقم أواني','Cookware Set','طقم أواني طهي غير لاصقة.','Non-stick cookware set.',72,0),
+d('d9','accessories','ساعة يد','Wrist Watch','ساعة كلاسيكية بسوار معدني.','Classic watch, metal strap.',55,85),
+d('d10','accessories','حقيبة جلد','Leather Bag','حقيبة يد جلدية أنيقة.','Elegant leather handbag.',48,0),
+d('d11','digital','دورة تصميم','Design Course','دورة أونلاين لأساسيات التصميم.','Online course on design basics.',29,59),
+d('d12','digital','قوالب سيرة ذاتية','CV Templates','قوالب جاهزة للتعديل.','Ready-to-edit templates.',9,0)];
+const T={
+ar:{shop:'المتجر',deals:'العروض',admin:'لوحة التحكم',heroT:'Smart Deals',heroS:'منتجات مختارة وعروض حقيقية من متاجر موثوقة. قارن، اختر، واشترِ بذكاء.',ph:'ابحث عن منتج...',go:'بحث',all:'الكل',dealsT:'عروض وخصومات',prodsT:'المنتجات',buy:'اشترِ الآن',off:'خصم',demo:'تجريبي',nolink:'الرابط غير مضاف',none:'لا توجد منتجات مطابقة. جرّب كلمة أخرى أو تصنيفاً آخر.',foot:'إفصاح: قد نحصل على عمولة عند الشراء عبر روابطنا، دون أي تكلفة إضافية عليك. As an Amazon Associate I earn from qualifying purchases. الأسعار قد تتغير، تحقق من السعر النهائي على أمازون.',pass:'كلمة المرور',login:'دخول',wrong:'كلمة المرور غير صحيحة',add:'إضافة منتج',edit:'تعديل المنتج',save:'حفظ',cancel:'إلغاء',del:'حذف',sure:'تأكيد الحذف؟',nAr:'الاسم (عربي)',nEn:'الاسم (English)',dAr:'الوصف (عربي)',dEn:'الوصف (English)',price:'السعر',old:'السعر قبل الخصم (اختياري)',cat:'التصنيف',img:'رابط الصورة (https://...)',link:'رابط العمولة الخاص بك (https://...)',exp:'تصدير products.json',imp:'استيراد',reset:'استعادة المنتجات التجريبية',saved:'تم الحفظ',deleted:'تم الحذف',bad:'أدخل الاسم والسعر على الأقل',note:'المنتجات تُحفظ في هذا المتصفح فقط. لنشرها للزوار: صدّر products.json وارفعه بجانب index.html.',list:'المنتجات',back:'العودة للمتجر',email:'البريد الإلكتروني',logout:'تسجيل الخروج',asin:'رمز أمازون ASIN (10 خانات، اختياري)',badAsin:'رمز ASIN يجب أن يكون 10 أحرف أو أرقام',noteOn:'متصل بقاعدة البيانات: التغييرات تظهر للزوار فوراً.'},
+en:{shop:'Shop',deals:'Deals',admin:'Dashboard',heroT:'Smart Deals',heroS:'Hand-picked products and real offers from trusted stores. Compare, choose, buy smart.',ph:'Search products...',go:'Search',all:'All',dealsT:'Deals & discounts',prodsT:'Products',buy:'Buy now',off:'OFF',demo:'Demo',nolink:'Link not set',none:'No matching products. Try another word or category.',foot:'Disclosure: we may earn a commission when you buy through our links, at no extra cost to you. As an Amazon Associate I earn from qualifying purchases. Prices may change; check the final price on Amazon.',pass:'Password',login:'Sign in',wrong:'Wrong password',add:'Add product',edit:'Edit product',save:'Save',cancel:'Cancel',del:'Delete',sure:'Confirm delete?',nAr:'Name (Arabic)',nEn:'Name (English)',dAr:'Description (Arabic)',dEn:'Description (English)',price:'Price',old:'Price before discount (optional)',cat:'Category',img:'Image URL (https://...)',link:'Your affiliate link (https://...)',exp:'Export products.json',imp:'Import',reset:'Restore demo products',saved:'Saved',deleted:'Deleted',bad:'Enter at least a name and price',note:'Products are saved in this browser only. To publish them: export products.json and upload it next to index.html.',list:'Products',back:'Back to shop',email:'Email',logout:'Sign out',asin:'Amazon ASIN (10 chars, optional)',badAsin:'ASIN must be 10 letters or digits',noteOn:'Connected to the database: changes go live for visitors immediately.'}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=u=>/^https?:\/\//i.test(u||'')?u:'';
+const st={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let lang=st.get('sd_lang')||((navigator.language||'').startsWith('ar')?'ar':'en');
+let P=[];
+if(!sb){try{P=JSON.parse(st.get('sd_products'))}catch(e){}if(!Array.isArray(P))P=DEMO.slice()}
+let cat='all',q='',authed=false,editing=null,confirmId=null;
+const t=k=>T[lang][k];
+const fmt=n=>'$'+Number(n).toFixed(2).replace(/\.00$/,'');
+const pn=p=>p['name'+(lang==='ar'?'Ar':'En')]||p.nameEn||p.nameAr||'';
+const pd=p=>p['desc'+(lang==='ar'?'Ar':'En')]||p.descEn||p.descAr||'';
+const cl=id=>{const c=CATS.find(x=>x.id===id);return c?c[lang]:id};
+const ce=id=>(CATS.find(x=>x.id===id)||{e:'🛍️'}).e;
+const pct=p=>p.old>p.price?Math.round((1-p.price/p.old)*100):0;
+function persist(){if(!sb)st.set('sd_products',JSON.stringify(P))}
+function buyLink(p){
+ if(p.asin&&AMAZON_TAG&&/^[A-Z0-9]{10}$/.test(p.asin))return `https://www.amazon.${AMAZON_DOMAIN}/dp/${p.asin}?tag=${encodeURIComponent(AMAZON_TAG)}`;
+ return safe(p.link)}
+const fromRow=r=>({id:r.id,cat:r.cat,nameAr:r.name_ar||'',nameEn:r.name_en||'',descAr:r.desc_ar||'',descEn:r.desc_en||'',price:+r.price,old:+r.old_price||0,img:r.img||'',link:r.link||'',asin:r.asin||'',demo:!!r.demo});
+const toRow=p=>({cat:p.cat,name_ar:p.nameAr,name_en:p.nameEn,desc_ar:p.descAr,desc_en:p.descEn,price:p.price,old_price:p.old||null,img:p.img||null,link:p.link||null,asin:p.asin||null,demo:false});
+async function load(){if(!sb)return;const {data,error}=await sb.from('products').select('*').order('created_at',{ascending:false});if(!error&&data)P=data.map(fromRow);route()}
+function toast(m){const e=document.createElement('div');e.className='toast';e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),1800)}
+
+function card(p){
+ const im=safe(p.img),pc=pct(p),lk=buyLink(p);
+ return `<article class="card"><div class="pic">${ce(p.cat)}${im?`<img src="${esc(im)}" alt="${esc(pn(p))}" loading="lazy" onerror="this.remove()">`:''}${pc?`<span class="tag">${pc}% ${t('off')}</span>`:''}${p.demo?`<span class="demo">${t('demo')}</span>`:''}</div>
+ <div class="body"><h3>${esc(pn(p))}</h3><p>${esc(pd(p))}</p>
+ <div class="price">${fmt(p.price)}${pc?`<s>${fmt(p.old)}</s>`:''}</div>
+ ${lk?`<a class="btn" href="${esc(lk)}" target="_blank" rel="sponsored noopener noreferrer">${t('buy')}</a>`:`<span class="btn" aria-disabled="true">${t('nolink')}</span>`}</div></article>`}
+
+function match(p){
+ if(cat!=='all'&&p.cat!==cat)return false;
+ if(!q)return true;
+ return [p.nameAr,p.nameEn,p.descAr,p.descEn].join(' ').toLowerCase().includes(q.toLowerCase())}
+
+function lists(){
+ const f=P.filter(match);
+ const dl=P.filter(p=>pct(p)>0).sort((a,b)=>pct(b)-pct(a)).slice(0,4);
+ $('#dealsBox').innerHTML=(!q&&cat==='all'&&dl.length)?`<h2>${t('dealsT')}</h2><div class="grid">${dl.map(card).join('')}</div>`:'';
+ $('#dealsBox').className=$('#dealsBox').innerHTML?'deals':'';
+ $('#grid').innerHTML=f.length?f.map(card).join(''):`<div class="empty">${t('none')}</div>`}
+
+function chrome(inner){
+ return `<header><div class="wrap"><a class="logo" href="#"><span class="mark"></span>Smart Deals</a>
+ <nav><a href="#shop">${t('shop')}</a><a class="hide" href="#deals">${t('deals')}</a><a class="hide" href="#admin">${t('admin')}</a></nav>
+ <button class="btn ghost sm" data-a="lang" aria-label="Language">${lang==='ar'?'EN':'عربي'}</button></div></header>${inner}
+ <footer><div class="wrap"><b>Smart Deals</b><p>${t('foot')}</p></div></footer>`}
+
+function store(){
+ $('#app').innerHTML=chrome(`<section class="hero"><div class="wrap"><h1>${t('heroT')}</h1><p>${t('heroS')}</p>
+ <div class="search"><input id="q" type="search" placeholder="${t('ph')}" value="${esc(q)}" aria-label="${t('ph')}"><button class="btn" data-a="s">${t('go')}</button></div></div></section>
+ <main class="wrap"><div class="chips" role="group">${[{id:'all',e:'',ar:t('all'),en:t('all')},...CATS].map(c=>`<button class="chip" data-cat="${c.id}" aria-pressed="${cat===c.id}">${c.e} ${c[lang]}</button>`).join('')}</div>
+ <div id="dealsBox"></div><h2 id="shop">${t('prodsT')}</h2><div class="grid" id="grid"></div></main>`);
+ $('#q').addEventListener('input',e=>{q=e.target.value.trim();lists()});
+ lists()}
+
+function field(id,label,val,type,full){return `<label class="${full?'full':''}">${label}<input id="${id}" type="${type||'text'}" value="${esc(val)}"></label>`}
+
+function adminView(){
+ if(!authed){
+  $('#app').innerHTML=chrome(`<main class="wrap"><div class="panel" style="max-width:380px;margin:50px auto"><h2 style="margin-top:0">${t('admin')}</h2>
+  ${sb?`<label>${t('email')}<input id="em" type="email" autocomplete="username"></label>`:''}<label>${t('pass')}<input id="pw" type="password" autocomplete="current-password"></label><p id="err" style="color:var(--coral);min-height:1.6em"></p>
+  <button class="btn" data-a="login">${t('login')}</button></div></main>`);
+  $('#pw').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});return}
+ const e=editing==='new'?{}:(P.find(x=>x.id===editing)||{});
+ $('#app').innerHTML=chrome(`<main class="wrap"><div class="panel"><h2 style="margin-top:0">${editing&&editing!=='new'?t('edit'):t('add')}</h2>
+ <div class="form">${field('f_nameAr',t('nAr'),e.nameAr)}${field('f_nameEn',t('nEn'),e.nameEn)}
+ <label class="full">${t('dAr')}<textarea id="f_descAr" rows="2">${esc(e.descAr)}</textarea></label>
+ <label class="full">${t('dEn')}<textarea id="f_descEn" rows="2">${esc(e.descEn)}</textarea></label>
+ ${field('f_price',t('price'),e.price,'number')}${field('f_old',t('old'),e.old||'','number')}
+ <label>${t('cat')}<select id="f_cat">${CATS.map(c=>`<option value="${c.id}" ${e.cat===c.id?'selected':''}>${c[lang]}</option>`).join('')}</select></label>
+ ${field('f_img',t('img'),e.img,'url',1)}${field('f_link',t('link'),e.link,'url',1)}${field('f_asin',t('asin'),e.asin,'text',1)}</div>
+ <div class="row"><button class="btn" data-a="save">${t('save')}</button>${editing?`<button class="btn ghost" data-a="cancel" style="color:var(--ink)">${t('cancel')}</button>`:''}</div></div>
+ <div class="panel"><h2 style="margin-top:0">${t('list')} (${P.length})</h2><div class="scroll"><table class="tbl"><tbody>
+ ${P.map(p=>`<tr><td>${ce(p.cat)} ${esc(pn(p))}${p.demo?` <small>(${t('demo')})</small>`:''}</td><td>${fmt(p.price)}</td><td>${buyLink(p)?'🔗':'—'}</td>
+ <td><button class="btn sm" data-a="edit" data-id="${esc(p.id)}">${t('edit')}</button> <button class="btn sm" style="background:var(--coral)" data-a="del" data-id="${esc(p.id)}">${confirmId===p.id?t('sure'):t('del')}</button></td></tr>`).join('')}</tbody></table></div>
+ <div class="row"><button class="btn ghost sm" style="color:var(--ink)" data-a="exp">${t('exp')}</button>
+ ${sb?`<button class="btn ghost sm" style="color:var(--ink)" data-a="out">${t('logout')}</button>`:`<label class="btn ghost sm" style="color:var(--ink);cursor:pointer">${t('imp')}<input type="file" id="imp" accept=".json" hidden></label>
+ <button class="btn ghost sm" style="color:var(--ink)" data-a="reset">${t('reset')}</button>`}</div>
+ <p class="note">${sb?t('noteOn'):t('note')}</p></div></main>`);
+ if($('#imp'))$('#imp').addEventListener('change',ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(Array.isArray(j)){P=j;persist();toast(t('saved'));adminView()}}catch(x){}};r.readAsText(f)})}
+
+async function doLogin(){
+ if(sb){const {error}=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});if(error){$('#err').textContent=t('wrong');return}authed=true;adminView();return}
+ if($('#pw').value===ADMIN_PASS){authed=true;adminView()}else $('#err').textContent=t('wrong')}
+function val(id){return $('#'+id).value.trim()}
+async function saveProduct(){
+ const nameAr=val('f_nameAr'),nameEn=val('f_nameEn'),price=parseFloat(val('f_price'));
+ if((!nameAr&&!nameEn)||isNaN(price)){toast(t('bad'));return}
+ const o={id:editing&&editing!=='new'?editing:'p'+Date.now(),cat:val('f_cat'),nameAr,nameEn,descAr:val('f_descAr'),descEn:val('f_descEn'),price,old:parseFloat(val('f_old'))||0,img:val('f_img'),link:val('f_link'),asin:val('f_asin').toUpperCase(),demo:false};
+ if(o.asin&&!/^[A-Z0-9]{10}$/.test(o.asin)){toast(t('badAsin'));return}
+ if(sb){const isNew=!(editing&&editing!=='new');const res=isNew?await sb.from('products').insert(toRow(o)):await sb.from('products').update(toRow(o)).eq('id',o.id);if(res.error){toast(res.error.message);return}editing=null;toast(t('saved'));await load();return}
+ const i=P.findIndex(x=>x.id===o.id);if(i>=0)P[i]=o;else P.unshift(o);
+ persist();editing=null;toast(t('saved'));adminView()}
+
+function route(){location.hash==='#admin'?adminView():store();
+ if(location.hash==='#deals'||location.hash==='#shop'){const el=$('#shop');el&&el.scrollIntoView()}
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr'}
+
+document.addEventListener('click',ev=>{
+ const c=ev.target.closest('[data-cat]');if(c){cat=c.dataset.cat;store();return}
+ const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id;
+ if(a==='lang'){lang=lang==='ar'?'en':'ar';st.set('sd_lang',lang);route()}
+ else if(a==='s'){q=$('#q').value.trim();lists()}
+ else if(a==='login')doLogin();
+ else if(a==='save')saveProduct();
+ else if(a==='cancel'){editing=null;adminView()}
+ else if(a==='edit'){editing=id;adminView();scrollTo(0,0)}
+ else if(a==='del'){if(confirmId===id){confirmId=null;if(sb){sb.from('products').delete().eq('id',id).then(async res=>{if(res.error)toast(res.error.message);else{toast(t('deleted'));await load()}})}else{P=P.filter(x=>x.id!==id);persist();toast(t('deleted'));adminView()}}else{confirmId=id;adminView()}}
+ else if(a==='exp'){const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify(P,null,1)],{type:'application/json'}));l.download='products.json';l.click()}
+ else if(a==='out'){sb.auth.signOut();authed=false;adminView()}
+ else if(a==='reset'){P=DEMO.slice();persist();adminView()}});
+addEventListener('hashchange',route);
+route();
+if(sb)sb.auth.getSession().then(({data})=>{authed=!!data.session;return load()});
+if(!sb&&!st.get('sd_products'))fetch('products.json').then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)&&!st.get('sd_products')){P=j;route()}}).catch(()=>{});
+</script>
+</body>
+</html>
